@@ -22,6 +22,7 @@ dependencies:
   - pip:
       # Embedded ML / HPO stack. See README.md for optional GPU TensorFlow setup.
       - tensorflow==2.20.0
+      - keras==3.15.1  # Keras 3.16 checkpoint saves fail with NumPy 1.26
       - tensorflow-io-gcs-filesystem==0.37.1
       - tensorflow-model-optimization==0.8.0
       - keras-tcn==3.5.6
