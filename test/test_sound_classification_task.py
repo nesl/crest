@@ -190,7 +190,7 @@ class SoundClassificationTaskTests(unittest.TestCase):
 
         self.assertIsInstance(model.optimizer, tf.keras.optimizers.Adam)
         self.assertAlmostEqual(float(model.optimizer.learning_rate.numpy()), 0.001)
-        self.assertTrue(model.loss.from_logits)
+        self.assertTrue(model.loss.get_config()["from_logits"])
         self.assertEqual(model.metrics[1].name, "compile_metrics")
 
     def test_fit_plan_uses_flat_integer_targets(self) -> None:
